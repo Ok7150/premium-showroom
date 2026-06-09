@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F172A;
+  --color-secondary: #1E293B;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-accent: #C8A96B;
+  --color-accent-hover: #B59557;
+  --color-text: #111827;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-border-light: #F3F4F6;
+  --color-gold-light: #F5EFEB;
+  --color-gold-dark: #9A7E4F;
+  --color-overlay: rgba(15, 23, 42, 0.4);
+
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-title: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-premium: 24px;
+  --radius-pill: 50px;
+
+  --shadow-premium: 0 10px 40px -10px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.02);
+  --shadow-premium-hover: 0 30px 60px -15px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(200, 169, 107, 0.2);
+
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Base Style Overrides */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Custom Luxury Cursor */
+.custom-cursor {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(200, 169, 107, 0.4);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+body.hovered .custom-cursor {
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-primary);
+}
+
+body.hovered .custom-cursor-follower {
+  width: 60px;
+  height: 60px;
+  border-color: var(--color-primary);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor, .custom-cursor-follower {
+    display: none;
+  }
+}
+
+/* Hotspot pulse rings */
+.hotspot-pulse::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 48px;
+  height: 48px;
+  background-color: rgba(200, 169, 107, 0.3);
+  border-radius: 50%;
+  animation: pulseHotspot 2s infinite ease-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes pulseHotspot {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Smooth fading transitions for material swapper */
+.swapper-fade {
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+/* Layout widths and alignments */
+.max-width-showroom {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* GSAP Hidden Initial States for viewport reveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(50px);
+}
